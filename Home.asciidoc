@@ -10,7 +10,6 @@ CREATE TABLE #layout
 		X INT,
 		Y INT
 	)
-[source,sql]
 /* Add the given layout data */
 INSERT INTO #layout ([Key], IsVowel, X, Y)
 VALUES
@@ -32,20 +31,16 @@ VALUES
 	('1', 0, 2, 4),
 	('2', 0, 3, 4),
 	('3', 0, 4, 4)
-
-[source,sql]
 /* Get all the valid moves */
 IF OBJECT_ID('tempdb..#moveoffsets') IS NOT NULL
 	DROP TABLE #moveoffsets
 GO
-
 CREATE TABLE #moveoffsets
 	(
 	OffsetId INT,
 	XOffset INT,
 	YOffset INT
 	)
-
 INSERT INTO #moveoffsets (OffsetId, XOffset, YOffset)
 VALUES
 	(1, +2, +1), -- 1a
@@ -56,12 +51,10 @@ VALUES
 	(6, -1, +2), -- 2b
 	(7, +1, -2), -- 2c
 	(8, -1, -2)  -- 2d
-
 /* Get all the valid moves */
 IF OBJECT_ID('tempdb..#moves') IS NOT NULL
 	DROP TABLE #moves
 GO
-
 CREATE TABLE #moves
 	(
 	[Start] CHAR(1),
@@ -74,8 +67,6 @@ DECLARE @XOffset INT
 DECLARE @YOffset INT
 
 SELECT @iter = min(OffsetId) FROM #moveoffsets
-
-
 WHILE @iter IS NOT NULL
 BEGIN 
 
@@ -101,17 +92,13 @@ BEGIN
 		WHERE OffsetId > @iter
 
 END
-
 /* all possible moves */
 /* SELECT * FROM #moves */
-
 /* generate sequence of 10 */
 IF OBJECT_ID('tempdb..#Results') IS NOT NULL
 	DROP TABLE #Results
 GO
-
 /* Start with a key and then use a move to get the next key, create a chain to get a sequence of 10 */
-
 SELECT
 	seq1.[Key] as pos1, seq2.[END] as pos2, seq3.[END] as pos3, seq4.[END] as pos4, seq5.[END] as pos5, 
 	seq6.[END] as pos6, seq7.[END] as pos7, seq8.[END] as pos8, seq9.[END] as pos9, seq10.[END] as pos10
@@ -149,7 +136,6 @@ FROM
 	WHERE
 		(seq1.IsVowel + seq2.IsVowelMove + seq3.IsVowelMove + seq4.IsVowelMove + seq5.IsVowelMove + seq6.IsVowelMove
 		+ seq7.IsVowelMove + seq8.IsVowelMove + seq9.IsVowelMove + seq10.IsVowelMove) <= 2
-
 /* Display number of sequences */
 SELECT COUNT(*) as [Number of Sequences]
 FROM #Results
