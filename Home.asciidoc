@@ -10,7 +10,7 @@ CREATE TABLE #layout
 		X INT,
 		Y INT
 	)
-
+[source,sql]
 /* Add the given layout data */
 INSERT INTO #layout ([Key], IsVowel, X, Y)
 VALUES
@@ -33,7 +33,7 @@ VALUES
 	('2', 0, 3, 4),
 	('3', 0, 4, 4)
 
-
+[source,sql]
 /* Get all the valid moves */
 IF OBJECT_ID('tempdb..#moveoffsets') IS NOT NULL
 	DROP TABLE #moveoffsets
