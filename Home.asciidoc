@@ -73,7 +73,6 @@ BEGIN
 		#moveoffsets
 	WHERE
 		OffsetId = @iter
-
 	INSERT INTO #moves ([Start], [END], IsVowelMove)
 		SELECT [before].[Key], [after].[key], [after].IsVowel
 		FROM 
