@@ -61,15 +61,12 @@ CREATE TABLE #moves
 	[END] CHAR(1),
 	IsVowelMove INT
 	)
-
 DECLARE @iter INT
 DECLARE @XOffset INT
 DECLARE @YOffset INT
-
 SELECT @iter = min(OffsetId) FROM #moveoffsets
 WHILE @iter IS NOT NULL
 BEGIN 
-
 	SELECT
 		@XOffset = XOffset, @YOffset = YOffset
 	FROM
@@ -85,12 +82,9 @@ BEGIN
 				#layout [after]
 			ON
 					[after].Y = [before].Y + @YOffset
-				AND [after].X = [before].X + @XOffset
-		
-
+				AND [after].X = [before].X + @XOffset		
 	SELECT @iter = min(OffsetId) FROM #moveoffsets
 		WHERE OffsetId > @iter
-
 END
 /* all possible moves */
 /* SELECT * FROM #moves */
