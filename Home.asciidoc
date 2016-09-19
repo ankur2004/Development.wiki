@@ -11,7 +11,7 @@ CREATE TABLE #layout
 		Y INT
 	)
 
--- Add the given layout data
+/* Add the given layout data */
 INSERT INTO #layout ([Key], IsVowel, X, Y)
 VALUES
 	('A', 1, 1, 1),
@@ -34,7 +34,7 @@ VALUES
 	('3', 0, 4, 4)
 
 
--- Get all the valid moves
+/* Get all the valid moves */
 IF OBJECT_ID('tempdb..#moveoffsets') IS NOT NULL
 	DROP TABLE #moveoffsets
 GO
@@ -57,7 +57,7 @@ VALUES
 	(7, +1, -2), -- 2c
 	(8, -1, -2)  -- 2d
 
--- Get all the valid moves
+/* Get all the valid moves */
 IF OBJECT_ID('tempdb..#moves') IS NOT NULL
 	DROP TABLE #moves
 GO
@@ -102,15 +102,15 @@ BEGIN
 
 END
 
--- all possible moves
--- SELECT * FROM #moves
+/* all possible moves */
+/* SELECT * FROM #moves */
 
--- generate sequence of 10 
+/* generate sequence of 10 */
 IF OBJECT_ID('tempdb..#Results') IS NOT NULL
 	DROP TABLE #Results
 GO
 
--- Start with a key and then use a move to get the next key, create a chain to get a sequence of 10
+/* Start with a key and then use a move to get the next key, create a chain to get a sequence of 10 */
 
 SELECT
 	seq1.[Key] as pos1, seq2.[END] as pos2, seq3.[END] as pos3, seq4.[END] as pos4, seq5.[END] as pos5, 
@@ -150,6 +150,6 @@ FROM
 		(seq1.IsVowel + seq2.IsVowelMove + seq3.IsVowelMove + seq4.IsVowelMove + seq5.IsVowelMove + seq6.IsVowelMove
 		+ seq7.IsVowelMove + seq8.IsVowelMove + seq9.IsVowelMove + seq10.IsVowelMove) <= 2
 
--- Display number of sequences
+/* Display number of sequences */
 SELECT COUNT(*) as [Number of Sequences]
 FROM #Results
