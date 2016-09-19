@@ -1,4 +1,4 @@
-
+[source,sql]
 -- Create a input table with the layout
 IF OBJECT_ID('tempdb..#layout') IS NOT NULL
 	DROP TABLE #layout
